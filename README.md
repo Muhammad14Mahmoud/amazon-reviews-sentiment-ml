@@ -6,11 +6,11 @@
 ## Overview
 This repository contains the reproducible Python experimental pipeline and LaTeX manuscript for comparing classical machine learning classifiers (`DummyClassifier`, `Multinomial Naive Bayes`, `Logistic Regression`, and `Random Forest`) across `Bag-of-Words (BoW)` and `TF-IDF` unigram-bigram representations (`10,000` features) on the **Amazon Fine Food Reviews** dataset (`Reviews.csv`).
 
-## Dataset & Preprocessing
-- **Raw Dataset:** `Reviews.csv` (`568,454` rows, `10` columns).
+## ## Dataset & Preprocessing
+- **Raw Dataset:** [Amazon Fine Food Reviews (`Reviews.csv`)]([YOUR_DATASET_URL](https://www.kaggle.com/datasets/snap/amazon-fine-food-reviews)) (`568,454` raw records, `10` columns).
 - **Target Mapping:** Excludes neutral reviews (`Score == 3`); maps `Score > 3` to positive (`1`) and `Score < 3` to negative (`0`).
-- **Sampling & Split:** Stratified sample of `50,000` reviews (`84.32%` positive, `15.68%` negative) split into `40,000` training (`80%`) and `10,000` test (`20%`) reviews with `random_state = 42`.
-- **Leakage Prevention:** Text cleaning, deduplication, stratified splitting, and `5-fold` cross-validation (`StratifiedKFold`) are executed inside `scikit-learn` pipelines with fixed random seeds.
+- **Sampling & Split:** Stratified sample of `50,000` reviews (`84.32%` positive, `15.68%` negative) split into `40,000` training (`80%`) and `10,000` test (`20%`) instances with `random_state = 42`.
+- **Leakage Prevention:** Text cleaning, deduplication, stratified splitting, and `5-fold` stratified cross-validation (`StratifiedKFold`) are executed within `scikit-learn` pipelines using fixed random seeds.
 
 ## Key Results (`50,000` Stratified Sample)
 - **Best Overall Model:** `Logistic Regression` with `BoW` achieved `Test Accuracy = 0.9251`, `Test Macro F1 = 0.8525`, and `5-Fold CV Macro F1 = 0.8444 ± 0.0063`.
